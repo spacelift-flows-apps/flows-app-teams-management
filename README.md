@@ -95,7 +95,7 @@ See the installation guide for detailed permission requirements per feature.
 
 ## When to Use Teams Bot App
 
-Use the separate [**Teams Bot app**](https://github.com/spacelift-io/flows-app-teams-bot) if you need to:
+Use the separate [**Teams Bot app**](https://github.com/spacelift-flows-apps/flows-app-teams-bot) if you need to:
 
 - Send messages to users or channels
 - Respond to @mentions in Teams
