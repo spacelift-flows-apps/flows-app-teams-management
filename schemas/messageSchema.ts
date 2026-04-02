@@ -1,7 +1,9 @@
+import type { JsonSchema } from "@slflows/sdk/v1";
+
 /**
  * Base message properties shared between all message schemas
  */
-const baseMessageProperties = {
+const baseMessageProperties: Record<string, JsonSchema> = {
   id: {
     type: "string",
     description: "The unique ID of the message",
@@ -198,7 +200,7 @@ export const messageSchema = {
   description: "Teams channel message",
   properties: baseMessageProperties,
   required: ["id", "createdDateTime", "from", "body"],
-};
+} satisfies JsonSchema;
 
 /**
  * Schema for a message event from messagesSubscription
@@ -213,7 +215,7 @@ export const messageEventSchema = {
       type: "string",
       description:
         "Type of change that triggered this event (created, updated, deleted)",
-    },
+    } satisfies JsonSchema,
   },
   required: [...messageSchema.required, "changeType"],
-};
+} satisfies JsonSchema;

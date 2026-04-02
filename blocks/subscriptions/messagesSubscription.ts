@@ -6,6 +6,7 @@ export const messagesSubscription: AppBlock = {
   description:
     "Subscribes to message events in Teams channels (created, updated, deleted). Includes reactions as 'updated' events. The app automatically manages the webhook subscription.\n\n**Required Permission:** ChannelMessage.Read.All",
   category: "Subscriptions",
+  entrypoint: true,
   config: {
     teamId: {
       name: "Team ID",
