@@ -400,7 +400,7 @@ Click **Confirm** to complete the setup.
       }
     }
 
-    return {};
+    return { newStatus: "drained" };
   },
 
   blocks,
