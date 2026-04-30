@@ -195,7 +195,7 @@ const baseMessageProperties: Record<string, JsonSchema> = {
  * Schema for a message retrieved via getMessage block
  * Does not include changeType
  */
-export const messageSchema = {
+export const messageSchema: JsonSchema = {
   type: "object",
   description: "Teams channel message",
   properties: baseMessageProperties,
@@ -206,7 +206,7 @@ export const messageSchema = {
  * Schema for a message event from messagesSubscription
  * Includes changeType to indicate what triggered the event
  */
-export const messageEventSchema = {
+export const messageEventSchema: JsonSchema = {
   type: "object",
   description: "Teams channel message event",
   properties: {
@@ -217,5 +217,5 @@ export const messageEventSchema = {
         "Type of change that triggered this event (created, updated, deleted)",
     } satisfies JsonSchema,
   },
-  required: [...messageSchema.required, "changeType"],
-} satisfies JsonSchema;
+  required: [...(messageSchema.required ?? []), "changeType"],
+};

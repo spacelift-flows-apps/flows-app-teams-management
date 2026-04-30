@@ -18,22 +18,25 @@ export interface GraphApiError {
   };
 }
 
+export interface CallGraphApiOptions {
+  method?: string;
+  body?: any;
+  contentType?: string;
+  /** Extra headers to include on the request (Authorization is set automatically). */
+  headers?: Record<string, string>;
+}
+
 /**
- * Makes a call to the Microsoft Graph API
- * @param endpoint - The Graph API endpoint (e.g., "/teams/{id}/channels")
- * @param accessToken - The access token for authentication
- * @param options - Additional fetch options (method, body, etc.)
- * @returns The response data from the API
+ * Makes a call to the Microsoft Graph API and returns the parsed body
+ * along with the response headers and status. Use this when you need
+ * access to response headers (e.g. Content-Location for async resource
+ * creation).
  */
-export async function callGraphApi(
+export async function callGraphApiRaw(
   endpoint: string,
   accessToken: string,
-  options: {
-    method?: string;
-    body?: any;
-    contentType?: string;
-  } = {},
-): Promise<any> {
+  options: CallGraphApiOptions = {},
+): Promise<{ data: any; headers: Headers; status: number }> {
   const { method = "GET", body, contentType = "application/json" } = options;
 
   const url = endpoint.startsWith("https://")
@@ -48,6 +51,10 @@ export async function callGraphApi(
     headers["Content-Type"] = contentType;
   }
 
+  if (options.headers) {
+    Object.assign(headers, options.headers);
+  }
+
   const fetchOptions: RequestInit = {
     method,
     headers,
@@ -59,14 +66,12 @@ export async function callGraphApi(
 
   const response = await fetch(url, fetchOptions);
 
-  // Handle different response types
   const responseText = await response.text();
   let responseData;
 
   try {
     responseData = responseText ? JSON.parse(responseText) : {};
   } catch (e) {
-    // If response is not JSON, return as text
     responseData = { text: responseText };
   }
 
@@ -85,7 +90,27 @@ export async function callGraphApi(
     throw new Error(errorMessage);
   }
 
-  return responseData;
+  return {
+    data: responseData,
+    headers: response.headers,
+    status: response.status,
+  };
+}
+
+/**
+ * Makes a call to the Microsoft Graph API
+ * @param endpoint - The Graph API endpoint (e.g., "/teams/{id}/channels")
+ * @param accessToken - The access token for authentication
+ * @param options - Additional fetch options (method, body, etc.)
+ * @returns The response body
+ */
+export async function callGraphApi(
+  endpoint: string,
+  accessToken: string,
+  options: CallGraphApiOptions = {},
+): Promise<any> {
+  const { data } = await callGraphApiRaw(endpoint, accessToken, options);
+  return data;
 }
 
 /**

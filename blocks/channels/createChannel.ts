@@ -23,6 +23,14 @@ export const createChannel: AppBlock = {
           type: "string",
           required: true,
         },
+        userIds: {
+          name: "User IDs",
+          type: {
+            type: "array",
+            items: { type: "string" },
+          },
+          required: false,
+        },
         description: {
           name: "Description",
           description: "Description of the channel (optional).",
