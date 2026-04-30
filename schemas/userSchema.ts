@@ -1,8 +1,10 @@
+import type { JsonSchema } from "@slflows/sdk/v1";
+
 /**
  * Shared JSON Schema for Microsoft Teams user objects
  * Used by both getUser and listUsers blocks
  */
-export const userSchema = {
+export const userSchema: JsonSchema = {
   type: "object",
   description: "Microsoft Teams user",
   properties: {

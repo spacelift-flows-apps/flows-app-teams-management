@@ -70,9 +70,18 @@ To connect your Microsoft Teams workspace, you'll need to register an applicatio
 - **ChannelMember.Read.All** - List channel members
 - **ChannelMember.ReadWrite.All** - Add and remove channel members
 
-**Team Operations** (listTeams, addTeamMember):
+**Team Operations - Read** (listTeams, getTeam, listTeamMembers):
 - **Group.Read.All** - List teams and read team information
-- **GroupMember.ReadWrite.All** - Add and remove team members
+- **TeamSettings.Read.All** - Read team settings
+- **TeamMember.Read.All** - List team members
+
+**Team Operations - Membership** (addTeamMember, removeTeamMember, updateTeamMemberRole):
+- **TeamMember.ReadWrite.All** - Add, remove, and update team members
+- **GroupMember.ReadWrite.All** - Alternative legacy permission for membership changes
+
+**Team Operations - Lifecycle** (createTeam, archiveTeam, unarchiveTeam):
+- **Team.Create** - Create new teams
+- **TeamSettings.ReadWrite.All** - Archive and unarchive teams
 
 **User Operations** (getUser, listUsers):
 - **User.Read.All** - Read user profile information
@@ -84,12 +93,15 @@ For basic monitoring and read operations:
 - ChannelMember.Read.All
 - ChannelMessage.Read.All
 - Group.Read.All
+- TeamMember.Read.All
 - User.Read.All
 
 For full administrative capabilities, add:
 - Channel.ReadWrite.All
 - ChannelMember.ReadWrite.All
-- GroupMember.ReadWrite.All
+- TeamMember.ReadWrite.All
+- Team.Create
+- TeamSettings.ReadWrite.All
 
 4. Click **Grant admin consent** for your organization
    - This requires Global Administrator or Privileged Role Administrator permissions
@@ -400,7 +412,7 @@ Click **Confirm** to complete the setup.
       }
     }
 
-    return {};
+    return { newStatus: "drained" };
   },
 
   blocks,
