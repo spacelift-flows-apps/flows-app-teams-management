@@ -32,4 +32,4 @@ export const userSchema: JsonSchema = {
     },
   },
   required: ["id", "userPrincipalName", "displayName"],
-};
+} satisfies JsonSchema;

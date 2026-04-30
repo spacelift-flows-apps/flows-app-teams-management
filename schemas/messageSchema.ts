@@ -200,7 +200,7 @@ export const messageSchema: JsonSchema = {
   description: "Teams channel message",
   properties: baseMessageProperties,
   required: ["id", "createdDateTime", "from", "body"],
-};
+} satisfies JsonSchema;
 
 /**
  * Schema for a message event from messagesSubscription
@@ -215,7 +215,7 @@ export const messageEventSchema: JsonSchema = {
       type: "string",
       description:
         "Type of change that triggered this event (created, updated, deleted)",
-    },
+    } satisfies JsonSchema,
   },
   required: [...(messageSchema.required ?? []), "changeType"],
 };
